@@ -85,7 +85,7 @@ class EditorController extends Controller
             Log::error('Editor: cannot write note', ['file' => $filePath, 'error' => error_get_last()['message'] ?? null]);
 
             return response()->json([
-                'error' => "Impossible d'écrire la note : le dossier des articles n'est pas accessible en écriture par le serveur.",
+                'error' => 'Could not write the note: the articles folder is not writable by the server.',
             ], 500);
         }
 
@@ -129,7 +129,7 @@ class EditorController extends Controller
             Log::error('Editor: cannot write image', ['dir' => $dir, 'error' => error_get_last()['message'] ?? null]);
 
             return response()->json([
-                'error' => "Impossible d'enregistrer l'image : le dossier des articles n'est pas accessible en écriture par le serveur.",
+                'error' => 'Could not save the image: the articles folder is not writable by the server.',
             ], 500);
         }
 

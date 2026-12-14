@@ -20,7 +20,7 @@ class EnsureUserIsAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->is_admin) {
-            abort(403, 'Réservé à l\'administrateur.');
+            abort(403, 'Administrators only.');
         }
 
         return $next($request);
