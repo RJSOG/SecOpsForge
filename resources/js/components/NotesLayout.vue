@@ -104,7 +104,7 @@ const accent = accentClasses[props.accentColor];
                             </h1>
                             <Link
                                 v-if="isAdmin && note"
-                                :href="`/editor?team=${team}&path=${note.path}`"
+                                :href="`/editor?team=${team}&path=${encodeURIComponent(note.path)}`"
                                 class="rounded-md px-2.5 py-1 text-xs font-medium transition"
                                 :class="isDark
                                     ? 'text-slate-500 hover:bg-slate-800 hover:text-emerald-400'
