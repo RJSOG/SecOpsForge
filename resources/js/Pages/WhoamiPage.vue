@@ -18,10 +18,10 @@
                     </div>
                     <div class="mt-4 space-y-1 text-sm leading-relaxed text-emerald-300/90">
                         <p><span class="font-bold text-emerald-400">Eliott Donatien</span> <span class="text-slate-500">aka</span> RJSOG</p>
-                        <p>Cybersecurity Engineer · SOC · Pentest · Dev</p>
+                        <p>Cybersecurity Engineer · SOC Analyst · OSCP | CRTP</p>
                         <p class="text-slate-400">
                             <span class="text-slate-500">location:</span> Singapore
-                            <span class="text-slate-500">· status:</span> Extended SOC Analyst @ Orange Cyberdefense (VIE)
+                            <span class="text-slate-500">· status:</span> SOC Analyst @ Orange Cyberdefense — Cortex XSIAM / XDR
                         </p>
                     </div>
                 </div>
@@ -78,7 +78,7 @@
                     </div>
                     <div class="mt-5 font-mono text-sm">
                         <div class="mb-1 text-xs uppercase tracking-wider" :class="isDark ? 'text-slate-500' : 'text-slate-400'">locale -a</div>
-                        <div :class="isDark ? 'text-slate-300' : 'text-slate-700'">French (native) · English (fluent)</div>
+                        <div :class="isDark ? 'text-slate-300' : 'text-slate-700'">French (native) · English (fluent, TOEIC 850) · Spanish, Mandarin (basic)</div>
                     </div>
                 </section>
 
@@ -172,11 +172,14 @@ const tagClasses = computed(() =>
 
 const experience = [
     {
-        title: 'Extended SOC Analyst Engineer (VIE)',
+        title: 'Cybersecurity Engineer · SOC Analyst',
         company: 'Orange Cyberdefense',
         location: 'Singapore',
         period: 'Nov 2025 — Present',
-        desc: ['Extended SOC analysis for Orange Cyberdefense in Singapore.'],
+        desc: [
+            'Dedicated SOC analyst for a major industrial client (80,000+ endpoints) on Palo Alto Cortex XSIAM / XDR.',
+            'Build and maintain XQL detection rules, dashboards and reusable hunting queries.',
+        ],
     },
     {
         title: 'Junior Software Engineer',
@@ -220,6 +223,7 @@ const experience = [
 
 const certs = [
     { name: 'OffSec Certified Professional (OSCP)', org: 'OffSec', year: '2026' },
+    { name: 'Certified Red Team Professional (CRTP)', org: 'Altered Security', year: '2026' },
     { name: 'eLearnSecurity Junior Penetration Tester (eJPT)', org: 'INE', year: '2023' },
     { name: 'SentinelOne Sales Engineer Expert', org: 'SentinelOne', year: '2023 — 2025' },
 ];
@@ -231,7 +235,7 @@ const securityStack = [
 
 const skills = [
     { domain: 'SOC & Incident Response', items: 'EDR / XDR, NDR, email security, alert triage, incident response, malware analysis.' },
-    { domain: 'Offensive Security', items: 'Active Directory lateral movement and exploitation, web exploits, Windows and Linux privilege escalation, pivoting, AV bypass.' },
+    { domain: 'Offensive Security', items: 'Active Directory lateral movement and exploitation, web exploits, Windows and Linux privilege escalation, password cracking, pivoting, AV bypass.' },
     { domain: 'Forensics', items: 'SIEM and log analysis, Volatility, Autopsy.' },
     { domain: 'Systems & Networks', items: 'Server management, monitoring (Centreon, Grafana), DNS, VPN, routing, firewalls, MPLS, SD-WAN.' },
 ];
