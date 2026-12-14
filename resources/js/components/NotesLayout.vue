@@ -131,7 +131,7 @@ const accent = accentClasses[props.accentColor];
                     <div class="text-center">
                         <h2 :class="['mb-2 text-2xl font-bold tracking-tight', accent.heading]">{{ teamLabel }}</h2>
                         <p :class="isDark ? 'text-slate-500' : 'text-slate-400'">
-                            Sélectionnez une note.
+                            Select a note.
                         </p>
                     </div>
                 </div>
