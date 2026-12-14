@@ -65,7 +65,7 @@
             <!-- Editor + Preview -->
             <div class="grid gap-4" :class="showPreview ? 'grid-cols-1 md:h-[calc(100vh-14rem)] md:grid-cols-2' : 'h-[calc(100vh-14rem)] grid-cols-1'">
                 <!-- Textarea -->
-                <div class="flex flex-col">
+                <div class="flex min-h-0 flex-col">
                     <div class="mb-2 flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <span class="text-xs font-medium" :class="isDark ? 'text-slate-500' : 'text-slate-400'">Markdown</span>
@@ -109,10 +109,10 @@
                 </div>
 
                 <!-- Preview -->
-                <div v-if="showPreview" class="flex flex-col">
+                <div v-if="showPreview" class="flex min-h-0 flex-col">
                     <span class="mb-2 text-xs font-medium" :class="isDark ? 'text-slate-500' : 'text-slate-400'">Preview</span>
                     <div
-                        class="min-h-[50vh] flex-1 overflow-y-auto rounded-lg border p-4 sm:p-6 md:min-h-0"
+                        class="min-h-[50vh] flex-1 overflow-auto overflow-x-auto rounded-lg border p-4 sm:p-6 md:min-h-0"
                         :class="isDark ? 'border-slate-700 bg-slate-950' : 'border-slate-200 bg-white'"
                     >
                         <article
@@ -263,7 +263,7 @@ async function uploadImage(file: File) {
         const prefix = content.value && !content.value.endsWith('\n') ? '\n' : '';
         insertAtCursor(prefix + data.markdown + '\n');
     } catch (err: any) {
-        alert(err.response?.data?.errors?.image?.[0] || 'Failed to upload image');
+        alert(err.response?.data?.errors?.image?.[0] || err.response?.data?.error || 'Failed to upload image');
     }
     uploading.value = false;
 }
@@ -310,6 +310,20 @@ function onKeydown(e: KeyboardEvent) {
         showPreview.value = !showPreview.value;
     }
 }
+
+// Inertia reuses this component instance across visits (e.g. jumping from
+// one note's editor to another): props become reactive but the refs above
+// were only seeded once at setup. Re-sync them whenever the props change so
+// the textarea/preview always reflect the note currently being edited.
+watch(
+    () => props.content,
+    (value) => {
+        content.value = value;
+        updatePreview();
+    },
+);
+watch(() => props.path, (value) => (notePath.value = value));
+watch(() => props.team, (value) => (selectedTeam.value = value));
 
 onMounted(() => {
     document.addEventListener('keydown', onKeydown);
