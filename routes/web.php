@@ -65,7 +65,7 @@ Route::get('/automation/{path?}', [NotesController::class, 'automation'])
 Route::get('/whoami', function () {
     $seo = Seo::make(
         title: 'Whoami · '.Seo::AUTHOR,
-        description: 'Eliott Donatien (RJSOG), cybersecurity engineer at Orange Cyberdefense in Singapore: SOC, EDR/XDR, incident response and offensive security. OSCP certified.',
+        description: 'Eliott Donatien (RJSOG), cybersecurity engineer at Orange Cyberdefense in Singapore: SOC, EDR/XDR, incident response and offensive security. OSCP & CRTP certified.',
         type: 'profile',
         jsonLd: [
             '@context' => 'https://schema.org',
