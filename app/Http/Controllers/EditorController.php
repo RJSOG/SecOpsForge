@@ -91,9 +91,14 @@ class EditorController extends Controller
 
         $urlPath = preg_replace('/\.md$/', '', $path);
 
+        // Percent-encode each path segment (keep the slashes) so a note whose
+        // name contains '&', spaces, etc. redirects to a valid URL. Laravel
+        // decodes the route param back before resolving the file.
+        $encodedPath = implode('/', array_map('rawurlencode', explode('/', $urlPath)));
+
         return response()->json([
             'success' => true,
-            'url' => '/'.$team.'/'.$urlPath,
+            'url' => '/'.$team.'/'.$encodedPath,
         ]);
     }
 
