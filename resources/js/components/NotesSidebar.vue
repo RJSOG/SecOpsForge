@@ -62,7 +62,7 @@ const isAuthenticated = !!page.props.auth?.user;
             </ul>
 
             <p v-else class="text-sm italic" :class="isDark ? 'text-slate-600' : 'text-slate-400'">
-                Aucune note pour le moment.
+                No notes yet.
             </p>
         </div>
     </aside>
